@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎂 Birthday Wishes For Atiksha 💖</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Editor Mode -->
+    <div id="editorMode" class="container editor-container">
+        <div class="editor-header">
+            <h1>🎂 Birthday Wishes Generator</h1>
+            <p>Create a personalized birthday link</p>
+        </div>
+
+        <div class="editor-form">
+            <div class="form-group">
+                <label for="recipientName">Recipient's Name:</label>
+                <input type="text" id="recipientName" placeholder="Enter name" value="">
+            </div>
+
+            <div class="form-group">
+                <label for="message">Birthday Message:</label>
+                <textarea id="message" placeholder="Write your birthday message..." rows="4"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="senderName">Your Name:</label>
+                <input type="text" id="senderName" placeholder="Your name">
+            </div>
+
+            <div class="form-group">
+                <label for="themeColor">Choose Theme Color:</label>
+                <div class="color-picker">
+                    <input type="color" id="themeColor" value="#FF6B9D">
+                    <span id="colorValue">#FF6B9D</span>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="backgroundType">Background:</label>
+                <select id="backgroundType">
+                    <option value="gradient">Gradient</option>
+                    <option value="particles">Particles</option>
+                    <option value="solid">Solid Color</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="musicURL">Background Music URL (optional):</label>
+                <input type="text" id="musicURL" placeholder="Paste audio URL here">
+            </div>
+
+            <div class="button-group">
+                <button onclick="previewBirthday()" class="btn btn-preview">👁️ Preview</button>
+                <button onclick="generateLink()" class="btn btn-generate">🔗 Generate Link</button>
+                <button onclick="downloadCard()" class="btn btn-download">📥 Download Card</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Preview Mode -->
+    <div id="previewMode" class="preview-container hidden">
+        <button onclick="backToEditor()" class="btn-back">← Back to Editor</button>
+        
+        <div id="birthdayCard" class="birthday-card">
+            <div id="cardBackground" class="card-background">
+                <canvas id="confettiCanvas" class="confetti-canvas"></canvas>
+            </div>
+
+            <div class="card-content">
+                <div class="card-header">
+                    <h1 id="previewName" class="name-display"></h1>
+                    <p class="subtitle">🎉 It's Your Special Day! 🎉</p>
+                </div>
+
+                <div class="card-body">
+                    <p id="previewMessage" class="message-text"></p>
+                </div>
+
+                <div class="card-footer">
+                    <p id="previewSender" class="sender-name"></p>
+                    <div class="celebration-icons">
+                        <span>🎂</span>
+                        <span>🎈</span>
+                        <span>🎁</span>
+                        <span>🌟</span>
+                    </div>
+                </div>
+            </div>
+
+            <audio id="bgMusic" loop>
+                <source id="musicSource" type="audio/mpeg">
+            </audio>
+        </div>
+
+        <div class="share-section">
+            <input type="text" id="shareLink" class="share-input" readonly>
+            <button onclick="copyToClipboard()" class="btn btn-copy">📋 Copy Link</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
